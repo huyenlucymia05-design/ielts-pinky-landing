@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Pinky — Cute IELTS Academy | Beginners, Juniors & Advanced</title>
+  <meta name="description" content="Master IELTS the cute, stress-free way with IELTS Pinky. Courses for Beginners, Juniors, and Advanced learners. Play our 2-minute English level minigame and unlock up to 30% off." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --pink-bg: #FFF8FA;
+      --pink-surface: #FFFFFF;
+      --pink-blush: #FFEAF2;
+      --pink-rose: #F472B6;
+      --pink-primary: #E13A7A;
+      --pink-primary-hover: #C82866;
+      --pink-deep: #3D1226;
+      --pink-muted: #7C4D63;
+      --pink-border: #FBCFE8;
+      --gold-trim: #D9A05B;
+    }
+
+    body {
+      background-color: var(--pink-bg);
+      color: var(--pink-deep);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-editorial {
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    }
+
+    /* Satin Ribbon Top Banner */
+    .ribbon-banner {
+      background: linear-gradient(90deg, #D92B6B 0%, #EC4899 50%, #D92B6B 100%);
+    }
+
+    /* Soft Satin Card Elevation */
+    .pinky-card {
+      background: var(--pink-surface);
+      border: 1.5px solid var(--pink-border);
+      box-shadow: 0 10px 30px -10px rgba(225, 58, 122, 0.12), 0 2px 6px rgba(61, 18, 38, 0.04);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .pinky-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px -12px rgba(225, 58, 122, 0.2), 0 4px 12px rgba(61, 18, 38, 0.06);
+      border-color: #F472B6;
+    }
+
+    /* Ribbon Bookmark Badge */
+    .ribbon-tag {
+      position: relative;
+      background: linear-gradient(135deg, #EC4899, #E13A7A);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(225, 58, 122, 0.28);
+    }
+    .ribbon-tag::after {
+      content: "";
+      position: absolute;
+      right: -8px;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: inherit;
+      clip-path: polygon(0 0, 100% 0, 35% 50%, 100% 100%, 0 100%);
+    }
+
+    /* Scalloped Lace Divider */
+    .lace-divider {
+      height: 14px;
+      background-image: radial-gradient(circle at 12px 0, #FCE7F3 10px, transparent 10.5px);
+      background-size: 24px 14px;
+      background-repeat: repeat-x;
+    }
+
+    /* Subtle Bow Float Animation */
+    @keyframes bowFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(1.5deg); }
+    }
+    .animate-bow {
+      animation: bowFloat 4s ease-in-out infinite;
+    }
+
+    /* Ticket Notch Effect for Discount Voucher */
+    .voucher-ticket {
+      background: linear-gradient(135deg, #FFF0F6 0%, #FFE4EF 100%);
+      border: 2px dashed #F472B6;
+      position: relative;
+    }
+
+    /* Custom Focus Ring */
+    .pinky-input:focus {
+      outline: none;
+      border-color: #E13A7A;
+      box-shadow: 0 0 0 3px rgba(225, 58, 122, 0.18);
+    }
+
+    /* Minigame option button */
+    .quiz-opt {
+      transition: all 0.18s ease;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: #E13A7A;
+      background-color: #FFF0F6;
+      transform: translateX(3px);
+    }
+  </style>
+</head>
+<body class="selection:bg-pink-200 selection:text-pink-950">
+
+  <!-- Top Promotional Ribbon Bar -->
+  <div class="ribbon-banner text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+      <span class="inline-flex items-center gap-1.5">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 10.5c-1.5-2.5-5-4.5-7.5-3S2 12 4.5 13.5c2 1.2 5-.2 7.5-3zm0 0c1.5-2.5 5-4.5 7.5-3S22 12 19.5 13.5c-2 1.2-5-.2-7.5-3zm-1 1.5l-3.5 8 2.5-1 1.5 2 1-9zm2 0l3.5 8-2.5-1-1.5 2-1-9z"/>
+        </svg>
+        <span><strong>Ribbon Season Offer:</strong> Get <strong>25% OFF</strong> all IELTS Pinky courses with code <code class="bg-white/20 px-1.5 py-0.5 rounded font-mono font-bold">PINKY25</code></span>
+      </span>
+      <a href="#minigame" class="underline underline-offset-2 font-semibold hover:text-pink-100">Play 2-min game for 30% OFF &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header (Pink Logo on the Left) -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-pink-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- LEFT: Custom Pink Bow Logo -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0" aria-label="IELTS Pinky Home">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-100 to-rose-200 border border-pink-300 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Left Bow Loop -->
+            <path d="M31 28C23 18 11 16 9 24C7 31 18 36 31 30Z" fill="url(#pinkGrad1)" stroke="#C82866" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Right Bow Loop -->
+            <path d="M33 28C41 18 53 16 55 24C57 31 46 36 33 30Z" fill="url(#pinkGrad1)" stroke="#C82866" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Left Ribbon Tail -->
+            <path d="M29 31L16 50L23 47L26 53L32 33" fill="url(#pinkGrad2)" stroke="#C82866" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Right Ribbon Tail -->
+            <path d="M35 31L48 50L41 47L38 53L32 33" fill="url(#pinkGrad2)" stroke="#C82866" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Center Knot -->
+            <rect x="27" y="24" width="10" height="10" rx="4" fill="#FF85B3" stroke="#C82866" stroke-width="2"/>
+            <!-- Sparkle -->
+            <path d="M49 11L50.5 14.5L54 16L50.5 17.5L49 21L47.5 17.5L44 16L47.5 14.5L49 11Z" fill="#E13A7A"/>
+            <defs>
+              <linearGradient id="pinkGrad1" x1="9" y1="18" x2="55" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF9EC4"/>
+                <stop offset="1" stop-color="#E13A7A"/>
+              </linearGradient>
+              <linearGradient id="pinkGrad2" x1="16" y1="31" x2="48" y2="53" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F472B6"/>
+                <stop offset="1" stop-color="#BE185D"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-editorial text-xl font-bold tracking-tight text-[#3D1226] block">IELTS <span class="text-[#E13A7A]">Pinky</span></span>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9D5C79] block">Cute IELTS Academy</span>
+        </div>
+      </a>
+
+      <!-- Center Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#6B3A52]">
+        <a href="#courses" class="hover:text-[#E13A7A] transition-colors">Courses</a>
+        <a href="#minigame" class="hover:text-[#E13A7A] transition-colors inline-flex items-center gap-1.5">
+          <span>2-Min Level Game</span>
+          <span class="text-[11px] bg-pink-100 text-[#C82866] px-2 py-0.5 rounded-full font-semibold">Free</span>
+        </a>
+        <a href="#why-cute" class="hover:text-[#E13A7A] transition-colors">Why Cute IELTS</a>
+        <a href="#register" class="hover:text-[#E13A7A] transition-colors">Discounts</a>
+      </nav>
+
+      <!-- Right CTA -->
+      <div class="flex items-center gap-2.5">
+        <a href="#minigame" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#E13A7A] bg-pink-50 hover:bg-pink-100 border border-pink-200 transition-colors">
+          Test My Level
+        </a>
+        <a href="#register" class="inline-flex items-center px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-[#E13A7A] hover:bg-[#C82866] shadow-sm shadow-pink-300/50 transition-all">
+          Claim 25% Off
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20">
+      <!-- Soft Ambient Pink Glows -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-pink-200/40 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-40 -left-24 w-80 h-80 rounded-full bg-rose-200/35 blur-3xl"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center relative">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-pink-200 shadow-xs text-xs font-semibold text-[#C82866]">
+            <!-- Tiny Bow SVG -->
+            <svg class="w-4 h-4 text-[#E13A7A]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 10.5c-1.5-2.5-5-4.5-7.5-3S2 12 4.5 13.5c2 1.2 5-.2 7.5-3zm0 0c1.5-2.5 5-4.5 7.5-3S22 12 19.5 13.5c-2 1.2-5-.2-7.5-3z"/>
+            </svg>
+            <span>The #1 Aesthetic &amp; Stress-Free IELTS Center</span>
+          </div>
+
+          <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight leading-[1.12] text-[#3D1226]">
+            Master IELTS the <span class="text-[#E13A7A] italic">Cute</span> Way &mdash; Score Band 7.5+ with Joy.
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#6E4056] leading-relaxed max-w-xl">
+            Say goodbye to boring textbooks and exam anxiety. <strong>IELTS Pinky</strong> blends proven Band 8.0+ strategies with pastel visual planners, supportive mentors, and bite-sized daily rituals for <strong>Beginners</strong>, <strong>Juniors</strong>, and <strong>Advanced</strong> learners.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#minigame" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#E13A7A] hover:bg-[#C82866] text-white font-semibold text-sm sm:text-base shadow-lg shadow-pink-300/50 transition-all hover:-translate-y-0.5">
+              <span>Play 2-Min Level Test</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#courses" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-pink-50 text-[#3D1226] font-semibold text-sm sm:text-base border border-pink-200 shadow-xs transition-all">
+              <span>Explore Courses &amp; Discounts</span>
+            </a>
+          </div>
+
+          <!-- Social Proof Strip -->
+          <div class="pt-4 grid grid-cols-3 gap-4 max-w-lg border-t border-pink-200/70">
+            <div>
+              <div class="text-xl sm:text-2xl font-bold text-[#3D1226]">1,850+</div>
+              <div class="text-xs text-[#7C4D63]">Band 7.0+ Graduates</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-bold text-[#E13A7A]">4.9 / 5</div>
+              <div class="text-xs text-[#7C4D63]">Student Joy Rating</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-bold text-[#3D1226]">Up to 30%</div>
+              <div class="text-xs text-[#7C4D63]">Ribbon Season Off</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual: Ribbon-Wrapped Study Card -->
+        <div class="lg:col-span-5">
+          <div class="relative max-w-md mx-auto">
+            <!-- Floating Satin Bow Top-Right -->
+            <div class="absolute -top-6 -right-4 z-20 animate-bow pointer-events-none">
+              <svg class="w-20 h-20 drop-shadow-md" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M40 36C29 22 13 20 10 30C7 39 22 46 40 38Z" fill="#FF85B3" stroke="#C82866" stroke-width="2.5"/>
+                <path d="M40 36C51 22 67 20 70 30C73 39 58 46 40 38Z" fill="#F472B6" stroke="#C82866" stroke-width="2.5"/>
+                <path d="M36 40L21 65L30 60L33 68L40 42" fill="#E13A7A" stroke="#C82866" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M44 40L59 65L50 60L47 68L40 42" fill="#E13A7A" stroke="#C82866" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="40" cy="37" r="6.5" fill="#FFC2D9" stroke="#C82866" stroke-width="2.5"/>
+              </svg>
+            </div>
+
+            <!-- Main Card -->
+            <div class="pinky-card rounded-3xl p-6 sm:p-7 relative overflow-hidden">
+              <!-- Decorative Horizontal & Vertical Satin Ribbon Accent -->
+              <div class="absolute top-0 left-8 bottom-0 w-2 bg-pink-100/70 pointer-events-none"></div>
+
+              <div class="relative z-10 space-y-5">
+                <div class="flex items-center justify-between">
+                  <span class="ribbon-tag text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-l-full">Cute IELTS Method</span>
+                  <span class="text-xs font-semibold text-[#9D5C79]">Target: Band 7.5+</span>
+                </div>
+
+                <div class="bg-[#FFF8FA] rounded-2xl p-4 border border-pink-100 space-y-3">
+                  <div class="flex items-center justify-between text-xs font-semibold text-[#6B3A52]">
+                    <span>Your Aesthetic Band Tracker</span>
+                    <span class="text-[#E13A7A]">+2.0 Band Jump</span>
+                  </div>
+                  <div class="space-y-2.5 text-xs">
+                    <div>
+                      <div class="flex justify-between mb-1"><span class="font-medium">Listening</span><span class="font-bold text-[#3D1226]">8.0</span></div>
+                      <div class="h-2 rounded-full bg-pink-100 overflow-hidden"><div class="h-full w-[88%] rounded-full bg-gradient-to-r from-pink-400 to-[#E13A7A]"></div></div>
+                    </div>
+                    <div>
+                      <div class="flex justify-between mb-1"><span class="font-medium">Reading</span><span class="font-bold text-[#3D1226]">7.5</span></div>
+                      <div class="h-2 rounded-full bg-pink-100 overflow-hidden"><div class="h-full w-[82%] rounded-full bg-gradient-to-r from-pink-400 to-[#E13A7A]"></div></div>
+                    </div>
+                    <div>
+                      <div class="flex justify-between mb-1"><span class="font-medium">Writing</span><span class="font-bold text-[#3D1226]">7.5</span></div>
+                      <div class="h-2 rounded-full bg-pink-100 overflow-hidden"><div class="h-full w-[82%] rounded-full bg-gradient-to-r from-pink-400 to-[#E13A7A]"></div></div>
+                    </div>
+                    <div>
+                      <div class="flex justify-between mb-1"><span class="font-medium">Speaking</span><span class="font-bold text-[#3D1226]">8.0</span></div>
+                      <div class="h-2 rounded-full bg-pink-100 overflow-hidden"><div class="h-full w-[88%] rounded-full bg-gradient-to-r from-pink-400 to-[#E13A7A]"></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5 text-center text-xs">
+                  <div class="p-2.5 rounded-xl bg-pink-50/80 border border-pink-100">
+                    <div class="font-bold text-[#E13A7A]">Beginners</div>
+                    <div class="text-[#7C4D63] mt-0.5">Band 3.5&rarr;5.5</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-pink-50/80 border border-pink-100">
+                    <div class="font-bold text-[#E13A7A]">Juniors</div>
+                    <div class="text-[#7C4D63] mt-0.5">Band 5.0&rarr;6.5</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-pink-50/80 border border-pink-100">
+                    <div class="font-bold text-[#E13A7A]">Advanced</div>
+                    <div class="text-[#7C4D63] mt-0.5">Band 7.0&rarr;8.5</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lace-divider w-full opacity-90" aria-hidden="true"></div>
+
+    <!-- COURSES SECTION: Beginners, Juniors, Advanced + Discounts -->
+    <section id="courses" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#E13A7A]">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 10.5c-1.5-2.5-5-4.5-7.5-3S2 12 4.5 13.5c2 1.2 5-.2 7.5-3zm0 0c1.5-2.5 5-4.5 7.5-3S22 12 19.5 13.5c-2 1.2-5-.2-7.5-3z"/></svg>
+            Our Signature Programs
+          </span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#3D1226]">
+            Choose Your Pinky Ribbon Track
+          </h2>
+          <p class="text-sm sm:text-base text-[#6E4056]">
+            Every course includes our pastel visual workbooks, weekly speaking clubs, and <strong>25% Ribbon Season Discount</strong>.
+          </p>
+
+          <!-- Interactive Format Toggle -->
+          <div class="pt-3 flex justify-center">
+            <div class="inline-flex p-1 rounded-full bg-pink-50 border border-pink-200 text-xs font-semibold" role="group" aria-label="Course format">
+              <button type="button" id="fmtGroup" onclick="setCourseFormat('group')" class="px-4 py-1.5 rounded-full bg-[#E13A7A] text-white shadow-xs transition-all">Small Cute Group (Max 8)</button>
+              <button type="button" id="fmtVip" onclick="setCourseFormat('vip')" class="px-4 py-1.5 rounded-full text-[#6B3A52] hover:text-[#E13A7A] transition-all">1-on-1 VIP Mentor</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7 items-stretch">
+          <!-- 1. BEGINNERS -->
+          <article class="pinky-card rounded-3xl p-7 flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-pink-50 text-[#C82866] border border-pink-200">Level 1 &bull; Foundation</span>
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">25% OFF</span>
+              </div>
+              <h3 class="font-editorial text-2xl font-bold text-[#3D1226]">Pinky Beginners</h3>
+              <p class="text-xs font-semibold text-[#9D5C79] mt-1">Target: Band 3.5 &rarr; 5.5 (10 Weeks)</p>
+              <p class="text-sm text-[#6E4056] mt-3 leading-relaxed">
+                Gentle, confidence-first IELTS foundation. Perfect if you're starting from scratch or feeling shy about speaking English.
+              </p>
+
+              <div class="my-5 pb-5 border-b border-pink-100 flex items-baseline gap-2.5">
+                <span id="price-beginners" class="text-3xl font-bold text-[#E13A7A]">$149</span>
+                <span id="old-beginners" class="text-sm line-through text-[#9D5C79]">$199</span>
+                <span class="text-xs text-[#7C4D63]">/ full course</span>
+              </div>
+
+              <ul class="space-y-2.5 text-sm text-[#572A40]">
+                <li class="flex items-start gap-2"><span class="text-[#E13A7A] font-bold">&#10003;</span><span>Illustrated pastel grammar &amp; 800+ core vocab cards</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#E13A7A] font-bold">&#10003;</span><span>Pronunciation &amp; stress-free Speaking Part 1 drills</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#E13A7A] font-bold">&#10003;</span><span>Free Pinky Starter Study Planner PDF</span></li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="selectCourseAndScroll('Beginners')" class="mt-7 w-full py-3 rounded-full bg-pink-50 hover:bg-[#E13A7A] text-[#C82866] hover:text-white border border-pink-200 font-semibold text-sm transition-all">
+              Select Beginners &amp; Claim 25% Off
+            </button>
+          </article>
+
+          <!-- 2. JUNIORS (Featured with Bow) -->
+          <article class="pinky-card rounded-3xl p-7 flex flex-col justify-between relative border-2 border-[#E13A7A] bg-gradient-to-b from-[#FFF5F9] to-white">
+            <!-- Top Bow Badge -->
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#E13A7A] text-white text-xs font-bold shadow-md whitespace-nowrap">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 10.5c-1.5-2.5-5-4.5-7.5-3S2 12 4.5 13.5c2 1.2 5-.2 7.5-3zm0 0c1.5-2.5 5-4.5 7.5-3S22 12 19.5 13.5c-2 1.2-5-.2-7.5-3z"/></svg>
+              <span>Most Popular &bull; Best Value</span>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-4 mt-1">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-pink-100 text-[#C82866]">Level 2 &bull; Teens &amp; Uni</span>
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">25% OFF</span>
+              </div>
+              <h3 class="font-editorial text-2xl font-bold text-[#3D1226]">Pinky Juniors</h3>
+              <p class="text-xs font-semibold text-[#9D5C79] mt-1">Target: Band 5.0 &rarr; 6.5+ (12 Weeks)</p>
+              <p class="text-sm text-[#6E4056] mt-3 leading-relaxed">
+                Designed for high schoolers &amp; university applicants who want gamified practice, aesthetic notes, and fast band jumps.
+              </p>
+
+              <div class="my-5 pb-5 border-b border-pink-100 flex items-baseline gap-2.5">
+                <span id="price-juniors" class="text-3xl font-bold text-[#E13A7A]">$187</span>
+                <span id="old-juniors" class="text-sm line-through text-[#9D5C79]">$249</span>
+                <span class="text-xs text-[#7C4D63]">/ full course</span>
+              </div>
+
+              <ul class="space-y-2.5 text-sm text-[#572A40]">
+                <li class="flex items-start gap-2"><span class="text-[#E13A7A] font-bold">&#10003;</span><span>Full 4-skill mastery + Task 1 &amp; 2 cute templates</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#E13A7A] font-bold">&#10003;</span><span>Weekly 1-on-1 Speaking mock with instant feedback</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#E13A7A] font-bold">&#10003;</span><span>Free Ribbon Notion Tracker + 2 Full Mock Tests</span></li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="selectCourseAndScroll('Juniors')" class="mt-7 w-full py-3 rounded-full bg-[#E13A7A] hover:bg-[#C82866] text-white font-semibold text-sm shadow-md shadow-pink-300/40 transition-all">
+              Select Juniors &amp; Claim 25% Off
+            </button>
+          </article>
+
+          <!-- 3. ADVANCED -->
+          <article class="pinky-card rounded-3xl p-7 flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-pink-50 text-[#C82866] border border-pink-200">Level 3 &bull; Mastery</span>
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">20% OFF</span>
+              </div>
+              <h3 class="font-editorial text-2xl font-bold text-[#3D1226]">Pinky Advanced</h3>
+              <p class="text-xs font-semibold text-[#9D5C79] mt-1">Target: Band 7.0 &rarr; 8.5+ (8 Weeks)</p>
+              <p class="text-sm text-[#6E4056] mt-3 leading-relaxed">
+                High-precision coaching for top scholarships &amp; global careers. Polish C2 collocations, logic, and examiner-level fluency.
+              </p>
+
+              <div class="my-5 pb-5 border-b border-pink-100 flex items-baseline gap-2.5">
+                <span id="price-advanced" class="text-3xl font-bold text-[#E13A7A]">$239</span>
+                <span id="old-advanced" class="text-sm line-through text-[#9D5C79]">$299</span>
+                <span class="text-xs text-[#7C4D63]">/ full course</span>
+              </div>
+
+              <ul class="space-y-2.5 text-sm text-[#572A40]">
+                <li class="flex items-start gap-2"><span class="text-[#E13A7A] font-bold">&#10003;</span><span>Examiner-style Writing Task 2 line-by-line surgery</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#E13A7A] font-bold">&#10003;</span><span>Band 8.5+ Speaking Part 3 abstract argumentation</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#E13A7A] font-bold">&#10003;</span><span>4x Full Computer-Delivered Mock Exams included</span></li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="selectCourseAndScroll('Advanced')" class="mt-7 w-full py-3 rounded-full bg-pink-50 hover:bg-[#E13A7A] text-[#C82866] hover:text-white border border-pink-200 font-semibold text-sm transition-all">
+              Select Advanced &amp; Claim 20% Off
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-MINUTE ENGLISH LEVEL MINIGAME -->
+    <section id="minigame" class="py-16 sm:py-20 bg-gradient-to-b from-[#FFF5F9] to-[#FFEBF2] border-y border-pink-200/70">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-8 space-y-2.5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-pink-200 text-xs font-bold text-[#E13A7A]">
+            &#9201; 2-Minute Interactive Minigame
+          </span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#3D1226]">
+            The Pinky Ribbon Level Challenge
+          </h2>
+          <p class="text-sm sm:text-base text-[#6E4056]">
+            Answer 8 quick IELTS-style questions in 2 minutes to discover your estimated Band Score &amp; unlock an extra <strong>30% OFF</strong> voucher!
+          </p>
+        </div>
+
+        <!-- Minigame Container -->
+        <div class="pinky-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+          <!-- Screen 1: Intro -->
+          <div id="game-start" class="text-center space-y-6 py-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-pink-100 border border-pink-200 flex items-center justify-center">
+              <svg class="w-10 h-10 text-[#E13A7A]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M31 28C23 18 11 16 9 24C7 31 18 36 31 30Z" fill="#FF85B3" stroke="#C82866" stroke-width="2.5"/>
+                <path d="M33 28C41 18 53 16 55 24C57 31 46 36 33 30Z" fill="#F472B6" stroke="#C82866" stroke-width="2.5"/>
+                <path d="M29 31L18 48L24 45L27 51L32 33" fill="#E13A7A" stroke="#C82866" stroke-width="2"/>
+                <path d="M35 31L46 48L40 45L37 51L32 33" fill="#E13A7A" stroke="#C82866" stroke-width="2"/>
+                <circle cx="32" cy="29" r="5" fill="#FFC2D9" stroke="#C82866" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="space-y-2 max-w-md mx-auto">
+              <h3 class="font-editorial text-2xl font-bold text-[#3D1226]">Ready to test your English?</h3>
+              <p class="text-sm text-[#6E4056]">
+                Covers Grammar, Academic Vocabulary, and Reading Inference. Takes under 2 minutes!
+              </p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 text-xs text-[#7C4D63]">
+              <span class="px-3 py-1.5 rounded-full bg-pink-50 border border-pink-100">8 Questions</span>
+              <span class="px-3 py-1.5 rounded-full bg-pink-50 border border-pink-100">02:00 Timer</span>
+              <span class="px-3 py-1.5 rounded-full bg-pink-50 border border-pink-100">Reward: Code PINKYGAME30</span>
+            </div>
+            <button type="button" onclick="startGame()" class="px-8 py-3.5 rounded-full bg-[#E13A7A] hover:bg-[#C82866] text-white font-semibold text-base shadow-lg shadow-pink-300/50 transition-all hover:-translate-y-0.5">
+              Start 2-Min Challenge &rarr;
+            </button>
+          </div>
+
+          <!-- Screen 2: Active Question -->
+          <div id="game-play" class="hidden space-y-5">
+            <!-- Top HUD: Progress & Timer -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-pink-100">
+              <div class="flex items-center gap-2 text-xs font-bold text-[#C82866]">
+                <span id="q-counter">Question 1 of 8</span>
+                <span class="text-pink-300">&bull;</span>
+                <span id="streak-badge" class="bg-pink-50 px-2.5 py-0.5 rounded-full border border-pink-200">Streak: 0</span>
+              </div>
+              <div class="flex items-center gap-2 text-sm font-mono font-bold text-[#3D1226] bg-pink-50 px-3 py-1 rounded-full border border-pink-200">
+                <span>&#9201;</span>
+                <span id="timer-display">02:00</span>
+              </div>
+            </div>
+
+            <!-- Ribbon Progress Bar -->
+            <div class="h-2.5 w-full bg-pink-100 rounded-full overflow-hidden">
+              <div id="game-progress" class="h-full bg-gradient-to-r from-pink-400 to-[#E13A7A] rounded-full transition-all duration-300" style="width: 12.5%"></div>
+            </div>
+
+            <!-- Question Body -->
+            <div class="space-y-4">
+              <span id="q-skill" class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#9D5C79] bg-pink-50 px-2.5 py-0.5 rounded">Grammar</span>
+              <h3 id="q-text" class="text-lg sm:text-xl font-bold text-[#3D1226] leading-snug"></h3>
+              <div id="q-options" class="grid gap-2.5"></div>
+            </div>
+
+            <!-- Instant Micro-Feedback -->
+            <div id="q-feedback" class="hidden p-3.5 rounded-2xl text-sm font-medium"></div>
+          </div>
+
+          <!-- Screen 3: Results -->
+          <div id="game-result" class="hidden text-center space-y-6 py-2">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 text-[#C82866] text-xs font-bold">
+              &#10024; Challenge Complete!
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-widest text-[#9D5C79] font-semibold">Estimated IELTS Level</p>
+              <h3 id="res-band" class="font-editorial text-4xl font-bold text-[#E13A7A] mt-1">Band 5.5 – 6.5</h3>
+              <p id="res-track" class="text-sm font-semibold text-[#3D1226] mt-1">Recommended Track: Pinky Juniors</p>
+            </div>
+            <p id="res-summary" class="text-sm text-[#6E4056] max-w-md mx-auto"></p>
+
+            <div class="voucher-ticket rounded-2xl p-4 max-w-md mx-auto">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#C82866]">Minigame Reward Unlocked</div>
+              <div class="text-lg font-bold text-[#3D1226] mt-1">Extra 30% OFF Code: <code class="bg-white px-2 py-0.5 rounded border border-pink-300 text-[#E13A7A] font-mono">PINKYGAME30</code></div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3">
+              <button type="button" onclick="applyGameResultToForm()" class="px-6 py-3 rounded-full bg-[#E13A7A] hover:bg-[#C82866] text-white font-semibold text-sm shadow-md transition-all">
+                Save Score &amp; Claim 30% Off &darr;
+              </button>
+              <button type="button" onclick="startGame()" class="px-5 py-3 rounded-full bg-pink-50 hover:bg-pink-100 text-[#C82866] font-semibold text-sm border border-pink-200 transition-all">
+                Play Again
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CUTE IELTS + TESTIMONIALS -->
+    <section id="why-cute" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
+          <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#E13A7A]">The Cute IELTS Advantage</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-[#3D1226]">Why Students Love Learning Here</h2>
+          <p class="text-sm sm:text-base text-[#6E4056]">Designed by IELTS 8.5+ educators and UX researchers to replace exam burnout with calm, motivating momentum.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-6 rounded-2xl bg-[#FFF8FA] border border-pink-100 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-pink-100 text-[#E13A7A] flex items-center justify-center font-bold text-lg">01</div>
+            <h3 class="font-bold text-[#3D1226]">Aesthetic Study Kits</h3>
+            <p class="text-xs sm:text-sm text-[#6E4056] leading-relaxed">Color-coded Notion dashboards, pastel cue cards, and ribboned cheat sheets you actually enjoy opening.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-[#FFF8FA] border border-pink-100 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-pink-100 text-[#E13A7A] flex items-center justify-center font-bold text-lg">02</div>
+            <h3 class="font-bold text-[#3D1226]">Zero-Judgment Mentors</h3>
+            <p class="text-xs sm:text-sm text-[#6E4056] leading-relaxed">Warm, encouraging teachers who turn speaking anxiety into natural confidence from Day 1.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-[#FFF8FA] border border-pink-100 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-pink-100 text-[#E13A7A] flex items-center justify-center font-bold text-lg">03</div>
+            <h3 class="font-bold text-[#3D1226]">Bite-Sized Daily Rituals</h3>
+            <p class="text-xs sm:text-sm text-[#6E4056] leading-relaxed">15-minute micro-lessons fit seamlessly around school or work without overwhelming cramming.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-[#FFF8FA] border border-pink-100 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-pink-100 text-[#E13A7A] flex items-center justify-center font-bold text-lg">04</div>
+            <h3 class="font-bold text-[#3D1226]">Guaranteed Band Roadmap</h3>
+            <p class="text-xs sm:text-sm text-[#6E4056] leading-relaxed">Bi-weekly mock diagnostics and personalized Writing feedback keep your target score on track.</p>
+          </div>
+        </div>
+
+        <!-- Mini Testimonials -->
+        <div class="mt-10 grid md:grid-cols-3 gap-5">
+          <div class="p-5 rounded-2xl border border-pink-100 bg-white shadow-xs">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-bold text-[#3D1226]">Minh Anh, 17</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-pink-100 text-[#C82866] font-bold">5.0 &rarr; 7.0</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#6E4056] italic">"I used to dread IELTS Writing, but the Pinky templates and cute flashcards made me look forward to studying every evening!"</p>
+          </div>
+          <div class="p-5 rounded-2xl border border-pink-100 bg-white shadow-xs">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-bold text-[#3D1226]">Khanh Linh, 22</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-pink-100 text-[#C82866] font-bold">6.5 &rarr; 8.0</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#6E4056] italic">"Pinky Advanced helped me hit Band 8.0 for my UK master's scholarship. The 1-on-1 essay reviews were a total game-changer."</p>
+          </div>
+          <div class="p-5 rounded-2xl border border-pink-100 bg-white shadow-xs">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-bold text-[#3D1226]">Bao Ngoc, 19</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-pink-100 text-[#C82866] font-bold">3.5 &rarr; 6.0</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#6E4056] italic">"Started in Pinky Beginners barely able to speak a sentence. Now I can chat confidently for 15 minutes straight!"</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER LEAD CAPTURE FORM + DISCOUNT VOUCHER -->
+    <section id="register" class="py-16 sm:py-20 bg-[#FFF8FA] border-t border-pink-200/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Ribbon Discount Ticket -->
+          <div class="lg:col-span-5 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#E13A7A]">Limited Ribbon Offer</span>
+            <h2 class="font-editorial text-3xl font-bold text-[#3D1226] leading-tight">
+              Get Your Free Study Plan &amp; Lock In Your Discount
+            </h2>
+            <p class="text-sm text-[#6E4056] leading-relaxed">
+              Leave your details and our friendly Pinky Academic Advisor will send your custom Band Roadmap, class schedule, and discount voucher within 15 minutes.
+            </p>
+
+            <div class="voucher-ticket rounded-3xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#C82866]">Active Voucher</span>
+                <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Valid Today</span>
+              </div>
+              <div class="flex items-center justify-between gap-3 bg-white rounded-xl p-3 border border-pink-200">
+                <div>
+                  <div id="voucher-code-text" class="font-mono font-bold text-lg text-[#E13A7A]">PINKY25</div>
+                  <div id="voucher-desc-text" class="text-xs text-[#7C4D63]">25% OFF Tuition + Free Trial</div>
+                </div>
+                <button type="button" onclick="copyVoucher()" id="copy-btn" class="px-3.5 py-1.5 rounded-full bg-pink-50 hover:bg-pink-100 text-[#C82866] text-xs font-bold border border-pink-200 transition-colors">
+                  Copy Code
+                </button>
+              </div>
+            </div>
+
+            <ul class="space-y-2 text-xs sm:text-sm text-[#572A40]">
+              <li class="flex items-center gap-2"><span class="text-[#E13A7A] font-bold">&#10003;</span><span>Free 15-min 1-on-1 Speaking assessment</span></li>
+              <li class="flex items-center gap-2"><span class="text-[#E13A7A] font-bold">&#10003;</span><span>No spam — 100% helpful study consultation</span></li>
+            </ul>
+          </div>
+
+          <!-- Right: Lead Capture Form -->
+          <div class="lg:col-span-7">
+            <div class="pinky-card rounded-3xl p-6 sm:p-8">
+              <form id="lead-form" class="space-y-4" novalidate>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="fullName" class="block text-xs font-bold text-[#3D1226] mb-1.5">Full Name <span class="text-[#E13A7A]">*</span></label>
+                    <input id="fullName" name="fullName" type="text" required placeholder="e.g., Minh Anh Nguyen" class="pinky-input w-full px-4 py-2.5 rounded-xl border border-pink-200 bg-[#FFFBFD] text-sm text-[#3D1226]" />
+                  </div>
+                  <div>
+                    <label for="phone" class="block text-xs font-bold text-[#3D1226] mb-1.5">Phone / Zalo / WhatsApp <span class="text-[#E13A7A]">*</span></label>
+                    <input id="phone" name="phone" type="tel" required placeholder="e.g., 0901 234 567" class="pinky-input w-full px-4 py-2.5 rounded-xl border border-pink-200 bg-[#FFFBFD] text-sm text-[#3D1226]" />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="email" class="block text-xs font-bold text-[#3D1226] mb-1.5">Email Address <span class="text-[#E13A7A]">*</span></label>
+                    <input id="email" name="email" type="email" required placeholder="you@example.com" class="pinky-input w-full px-4 py-2.5 rounded-xl border border-pink-200 bg-[#FFFBFD] text-sm text-[#3D1226]" />
+                  </div>
+                  <div>
+                    <label for="courseSelect" class="block text-xs font-bold text-[#3D1226] mb-1.5">Interested Course</label>
+                    <select id="courseSelect" name="course" class="pinky-input w-full px-4 py-2.5 rounded-xl border border-pink-200 bg-[#FFFBFD] text-sm text-[#3D1226]">
+                      <option value="Beginners">Pinky Beginners (Band 3.5 &rarr; 5.5)</option>
+                      <option value="Juniors" selected>Pinky Juniors (Band 5.0 &rarr; 6.5+)</option>
+                      <option value="Advanced">Pinky Advanced (Band 7.0 &rarr; 8.5+)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="studyMode" class="block text-xs font-bold text-[#3D1226] mb-1.5">Learning Format</label>
+                    <select id="studyMode" name="studyMode" class="pinky-input w-full px-4 py-2.5 rounded-xl border border-pink-200 bg-[#FFFBFD] text-sm text-[#3D1226]">
+                      <option value="Small Cute Group">Small Cute Group (Max 8)</option>
+                      <option value="1-on-1 VIP Mentor">1-on-1 VIP Mentor</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="promoCode" class="block text-xs font-bold text-[#3D1226] mb-1.5">Promo Code</label>
+                    <input id="promoCode" name="promoCode" type="text" value="PINKY25" class="pinky-input w-full px-4 py-2.5 rounded-xl border border-pink-200 bg-[#FFFBFD] text-sm font-mono font-bold text-[#E13A7A]" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="goalNote" class="block text-xs font-bold text-[#3D1226] mb-1.5">Target Band / Study Goal (Optional)</label>
+                  <textarea id="goalNote" name="goalNote" rows="2" placeholder="e.g., Aiming for Band 7.0 by September for university admission..." class="pinky-input w-full px-4 py-2.5 rounded-xl border border-pink-200 bg-[#FFFBFD] text-sm text-[#3D1226]"></textarea>
+                </div>
+
+                <p id="form-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 px-3 py-2 rounded-lg border border-rose-200"></p>
+
+                <button type="submit" class="w-full py-3.5 rounded-full bg-[#E13A7A] hover:bg-[#C82866] text-white font-semibold text-sm sm:text-base shadow-lg shadow-pink-300/50 transition-all">
+                  Book My Free Consultation &amp; Apply Discount &rarr;
+                </button>
+              </form>
+
+              <!-- Success Confirmation State -->
+              <div id="form-success" class="hidden text-center py-6 space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-full bg-pink-100 text-[#E13A7A] flex items-center justify-center text-2xl font-bold">&#10003;</div>
+                <h3 class="font-editorial text-2xl font-bold text-[#3D1226]">Yay! Your Pinky Seat Is Reserved</h3>
+                <p id="success-details" class="text-sm text-[#6E4056] max-w-md mx-auto"></p>
+                <button type="button" onclick="resetLeadForm()" class="px-5 py-2 rounded-full bg-pink-50 hover:bg-pink-100 text-[#C82866] text-xs font-bold border border-pink-200">
+                  Submit Another Inquiry
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-pink-100 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#7C4D63]">
+      <div class="flex items-center gap-2.5">
+        <span class="font-editorial text-base font-bold text-[#3D1226]">IELTS <span class="text-[#E13A7A]">Pinky</span></span>
+        <span>&bull;</span>
+        <span>Cute IELTS Academy for Beginners, Juniors &amp; Advanced</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#courses" class="hover:text-[#E13A7A]">Courses</a>
+        <a href="#minigame" class="hover:text-[#E13A7A]">Level Test</a>
+        <a href="#register" class="hover:text-[#E13A7A]">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // --- Course Format Pricing Toggle ---
+    const pricing = {
+      group: {
+        beginners: { price: '$149', old: '$199' },
+        juniors: { price: '$187', old: '$249' },
+        advanced: { price: '$239', old: '$299' }
+      },
+      vip: {
+        beginners: { price: '$299', old: '$399' },
+        juniors: { price: '$359', old: '$479' },
+        advanced: { price: '$439', old: '$549' }
+      }
+    };
+
+    function setCourseFormat(mode) {
+      const btnGroup = document.getElementById('fmtGroup');
+      const btnVip = document.getElementById('fmtVip');
+      if (mode === 'group') {
+        btnGroup.className = 'px-4 py-1.5 rounded-full bg-[#E13A7A] text-white shadow-xs transition-all';
+        btnVip.className = 'px-4 py-1.5 rounded-full text-[#6B3A52] hover:text-[#E13A7A] transition-all';
+      } else {
+        btnVip.className = 'px-4 py-1.5 rounded-full bg-[#E13A7A] text-white shadow-xs transition-all';
+        btnGroup.className = 'px-4 py-1.5 rounded-full text-[#6B3A52] hover:text-[#E13A7A] transition-all';
+      }
+      ['beginners', 'juniors', 'advanced'].forEach(level => {
+        document.getElementById(`price-${level}`).textContent = pricing[mode][level].price;
+        document.getElementById(`old-${level}`).textContent = pricing[mode][level].old;
+      });
+      document.getElementById('studyMode').value = mode === 'group' ? 'Small Cute Group' : '1-on-1 VIP Mentor';
+    }
+
+    function selectCourseAndScroll(courseName) {
+      document.getElementById('courseSelect').value = courseName;
+      document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('fullName').focus({ preventScroll: true });
+    }
+
+    function copyVoucher() {
+      const code = document.getElementById('voucher-code-text').textContent;
+      navigator.clipboard?.writeText(code);
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy Code'; }, 1800);
+    }
+
+    // --- 2-Minute IELTS Level Minigame ---
+    const questions = [
+      {
+        skill: 'Grammar • Beginner (A2)',
+        q: 'She ________ to the IELTS Pinky study club every Saturday morning.',
+        opts: ['go', 'goes', 'going', 'is go'],
+        ans: 1,
+        tip: 'Present simple 3rd-person singular takes "-es" (goes).'
+      },
+      {
+        skill: 'Vocabulary • Foundation (B1)',
+        q: 'Choose the best synonym for "essential" in IELTS Writing:',
+        opts: ['trivial', 'crucial', 'optional', 'fragile'],
+        ans: 1,
+        tip: '"Crucial" is a high-scoring synonym for "essential" or "very important".'
+      },
+      {
+        skill: 'Grammar • Intermediate (B1+)',
+        q: 'If students ________ a daily vocabulary journal, they retain words twice as fast.',
+        opts: ['keep', 'kept', 'will keep', 'are keeping'],
+        ans: 0,
+        tip: 'Zero conditional (general truth): If + present simple, present simple.'
+      },
+      {
+        skill: 'Collocation • Junior (B2)',
+        q: 'Public transport can ________ traffic congestion in major cities.',
+        opts: ['alleviate', 'do', 'shrinkage', 'persuade'],
+        ans: 0,
+        tip: '"Alleviate traffic congestion" is a natural Band 7.0+ collocation.'
+      },
+      {
+        skill: 'Reading Inference • Junior (B2)',
+        q: '"While remote work boosts flexibility, many employees miss spontaneous team chats." What does this imply?',
+        opts: [
+          'Remote work has zero benefits.',
+          'Remote work has both advantages and social drawbacks.',
+          'Employees dislike flexibility.',
+          'Offices will disappear completely.'
+        ],
+        ans: 1,
+        tip: '"While X, Y" signals a balanced contrast between pros and cons.'
+      },
+      {
+        skill: 'Grammar • Upper-Intermediate (B2+)',
+        q: 'Not only ________ the IELTS Reading score, but she also improved her speaking fluency.',
+        opts: ['she raised', 'did she raise', 'she did raise', 'raised she'],
+        ans: 1,
+        tip: 'Negative inversion ("Not only...") requires auxiliary + subject + verb.'
+      },
+      {
+        skill: 'Academic Vocab • Advanced (C1)',
+        q: 'The researcher\'s findings were ________ by three independent studies.',
+        opts: ['corroborated', 'evaporated', 'distracted', 'hesitated'],
+        ans: 0,
+        tip: '"Corroborated" means confirmed or supported by independent evidence.'
+      },
+      {
+        skill: 'Academic Writing • Advanced (C1+)',
+        q: 'Which sentence is most appropriate for IELTS Writing Task 2?',
+        opts: [
+          'Lots of kids spend way too much time on phones nowadays.',
+          'Excessive screen time among adolescents has become a pressing concern.',
+          'Phones are super bad for young people\'s eyes and stuff.',
+          'Everyone knows kids love scrolling all day long.'
+        ],
+        ans: 1,
+        tip: 'Formal academic register avoids slang ("lots of", "super bad", "and stuff").'
+      }
+    ];
+
+    let qIdx = 0;
+    let score = 0;
+    let streak = 0;
+    let timeLeft = 120;
+    let timerId = null;
+    let recommendedTrack = 'Juniors';
+
+    function startGame() {
+      qIdx = 0;
+      score = 0;
+      streak = 0;
+      timeLeft = 120;
+      clearInterval(timerId);
+      document.getElementById('game-start').classList.add('hidden');
+      document.getElementById('game-result').classList.add('hidden');
+      document.getElementById('game-play').classList.remove('hidden');
+      renderQuestion();
+      updateTimerDisplay();
+      timerId = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) finishGame();
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+      const s = String(timeLeft % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+
+    function renderQuestion() {
+      const item = questions[qIdx];
+      document.getElementById('q-counter').textContent = `Question ${qIdx + 1} of ${questions.length}`;
+      document.getElementById('streak-badge').textContent = `Streak: ${streak}`;
+      document.getElementById('game-progress').style.width = `${((qIdx + 1) / questions.length) * 100}%`;
+      document.getElementById('q-skill').textContent = item.skill;
+      document.getElementById('q-text').textContent = item.q;
+      const fb = document.getElementById('q-feedback');
+      fb.classList.add('hidden');
+
+      const optsEl = document.getElementById('q-options');
+      optsEl.innerHTML = '';
+      item.opts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-opt text-left w-full px-4 py-3 rounded-xl border border-pink-200 bg-white text-sm font-medium text-[#3D1226]';
+        btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        btn.onclick = () => handleAnswer(i, btn);
+        optsEl.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(chosen, btn) {
+      const item = questions[qIdx];
+      const buttons = document.querySelectorAll('#q-options button');
+      buttons.forEach(b => (b.disabled = true));
+
+      const fb = document.getElementById('q-feedback');
+      fb.classList.remove('hidden');
+
+      if (chosen === item.ans) {
+        score++;
+        streak++;
+        btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+        fb.textContent = `Correct! ${item.tip}`;
+      } else {
+        streak = 0;
+        btn.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
+        buttons[item.ans].classList.add('border-emerald-500', 'bg-emerald-50');
+        fb.className = 'p-3.5 rounded-2xl text-xs sm:text-sm font-medium bg-rose-50 text-rose-800 border border-rose-200';
+        fb.textContent = `Nice try! ${item.tip}`;
+      }
+
+      setTimeout(() => {
+        qIdx++;
+        if (qIdx < questions.length) {
+          renderQuestion();
+        } else {
+          finishGame();
+        }
+      }, 1150);
+    }
+
+    function finishGame() {
+      clearInterval(timerId);
+      document.getElementById('game-play').classList.add('hidden');
+      document.getElementById('game-result').classList.remove('hidden');
+
+      let band = 'Band 3.5 – 5.0';
+      let summary = `You scored ${score}/${questions.length}. Pinky Beginners will build your grammar, vocabulary, and speaking confidence step-by-step!`;
+      recommendedTrack = 'Beginners';
+
+      if (score >= 4 && score <= 6) {
+        band = 'Band 5.5 – 6.5';
+        recommendedTrack = 'Juniors';
+        summary = `Great job (${score}/${questions.length})! You have a solid base—Pinky Juniors will sharpen your essay structure and push you to Band 6.5–7.0+.`;
+      } else if (score >= 7) {
+        band = 'Band 7.0 – 8.0+';
+        recommendedTrack = 'Advanced';
+        summary = `Impressive (${score}/${questions.length})! Pinky Advanced will polish your C2 academic precision for Band 8.0+ mastery.`;
+      }
+
+      document.getElementById('res-band').textContent = band;
+      document.getElementById('res-track').textContent = `Recommended Track: Pinky ${recommendedTrack}`;
+      document.getElementById('res-summary').textContent = summary;
+    }
+
+    function applyGameResultToForm() {
+      document.getElementById('courseSelect').value = recommendedTrack;
+      document.getElementById('promoCode').value = 'PINKYGAME30';
+      document.getElementById('voucher-code-text').textContent = 'PINKYGAME30';
+      document.getElementById('voucher-desc-text').textContent = '30% OFF Minigame Winner Discount';
+      document.getElementById('goalNote').value = `Minigame Score: ${score}/${questions.length} (${document.getElementById('res-band').textContent})`;
+      document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('fullName').focus({ preventScroll: true });
+    }
+
+    // --- Lead Form Validation & Submission ---
+    document.getElementById('lead-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const course = document.getElementById('courseSelect').value;
+      const mode = document.getElementById('studyMode').value;
+      const promo = document.getElementById('promoCode').value.trim() || 'PINKY25';
+      const errEl = document.getElementById('form-error');
+
+      if (!name || !phone || !email || !email.includes('@')) {
+        errEl.textContent = 'Please fill in your name, phone number, and a valid email address.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      document.getElementById('lead-form').classList.add('hidden');
+      document.getElementById('form-success').classList.remove('hidden');
+      document.getElementById('success-details').innerHTML =
+        `Thank you, <strong>${name}</strong>! We've registered your interest for <strong>Pinky ${course}</strong> (${mode}) with promo code <code class="bg-pink-100 text-[#E13A7A] px-1.5 py-0.5 rounded font-mono font-bold">${promo}</code>. Check <strong>${email}</strong> for your free study planner.`;
+    });
+
+    function resetLeadForm() {
+      document.getElementById('lead-form').reset();
+      document.getElementById('form-success').classList.add('hidden');
+      document.getElementById('lead-form').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
