@@ -6,6 +6,7 @@
   <title>IELTS Pinky — Cute IELTS Academy | Beginners, Juniors & Advanced</title>
   <meta name="description" content="Master IELTS the cute, stress-free way with IELTS Pinky. Courses for Beginners, Juniors, and Advanced learners. Play our 2-minute English level minigame and unlock up to 30% off." />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="blog-data.js"></script>
   <style>
     :root {
       --pink-bg: #FFF8FA;
@@ -169,6 +170,7 @@
           <span class="text-[11px] bg-pink-100 text-[#C82866] px-2 py-0.5 rounded-full font-semibold">Free</span>
         </a>
         <a href="#why-cute" class="hover:text-[#E13A7A] transition-colors">Why Cute IELTS</a>
+        <a href="blog.html" class="hover:text-[#E13A7A] transition-colors">Blog</a>
         <a href="#register" class="hover:text-[#E13A7A] transition-colors">Discounts</a>
       </nav>
 
@@ -707,6 +709,19 @@
         </div>
       </div>
     </section>
+    <!-- LATEST BLOG GUIDES PREVIEW -->
+    <section id="blog-preview" class="py-14 bg-white border-t border-pink-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#E13A7A]">Cute IELTS Journal</span>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#3D1226] mt-1">Latest Study Guides &amp; SEO Articles</h2>
+          </div>
+          <a href="blog.html" class="text-xs sm:text-sm font-bold text-[#E13A7A] hover:underline">View All Articles &rarr;</a>
+        </div>
+        <div id="home-blog-grid" class="grid md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER -->
@@ -720,12 +735,34 @@
       <div class="flex items-center gap-5">
         <a href="#courses" class="hover:text-[#E13A7A]">Courses</a>
         <a href="#minigame" class="hover:text-[#E13A7A]">Level Test</a>
+        <a href="blog.html" class="hover:text-[#E13A7A]">Blog</a>
+        <a href="admin.html" class="hover:text-[#E13A7A] font-semibold">Admin Studio</a>
         <a href="#register" class="hover:text-[#E13A7A]">Contact</a>
       </div>
     </div>
   </footer>
 
   <script>
+    // Render top 3 published blog articles on the landing page
+    (function renderHomeBlog() {
+      const grid = document.getElementById('home-blog-grid');
+      if (!grid || !window.PinkyBlogStore) return;
+      const posts = window.PinkyBlogStore.getPublishedPosts().slice(0, 3);
+      grid.innerHTML = posts.map(p => `
+        <a href="blog.html#post=${encodeURIComponent(p.slug)}" class="pinky-card rounded-3xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-pink-50 text-[#C82866] font-bold border border-pink-200">${p.category}</span>
+              <span class="text-[#9D5C79]">${p.readTime || '5 min read'}</span>
+            </div>
+            <h3 class="font-editorial text-lg font-bold text-[#3D1226] leading-snug">${p.title}</h3>
+            <p class="text-xs text-[#6E4056] mt-2 line-clamp-2">${p.excerpt}</p>
+          </div>
+          <span class="text-xs font-bold text-[#E13A7A] mt-4 inline-block">Read Guide &rarr;</span>
+        </a>
+      `).join('');
+    })();
+
     // --- Course Format Pricing Toggle ---
     const pricing = {
       group: {
